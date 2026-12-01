@@ -12,4 +12,11 @@ if local:
     for fam,dirn,ws in [('Barlow','fontsource-barlow-5.3.0/package/files/barlow-latin-%s-normal.woff2',[400,500,600,700]),('Barlow Condensed','fontsource-barlow-condensed-5.3.0/package/files/barlow-condensed-latin-%s-normal.woff2',[500,600,700]),('Bebas Neue','fontsource-bebas-neue-5.3.0/package/files/bebas-neue-latin-%s-normal.woff2',[400])]:
         for w in ws: ff+="@font-face{font-family:'%s';font-weight:%d;src:url(%s%s) format('woff2')}"%(fam,w,F,dirn%w)
     s=s.replace('<style>','<style>'+ff,1)
-open('local.html' if local else 'index.html','w').write(s); print(len(s))
+# Eigenständige Datei (GitHub Pages, lokal): Doctype, Zeichensatz und Viewport ergänzen.
+# Fürs Artifact ohne Kopf, den setzt die Plattform selbst.
+HEAD='<!doctype html>\n<html lang="de">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
+if local:
+    open('local.html','w').write(HEAD+s)
+else:
+    open('index.html','w').write(HEAD+s); open('artifact.html','w').write(s)
+print(len(s))
