@@ -1,11 +1,11 @@
 import base64,sys
-M='/tmp/claude-0/-home-claude/0c9b59e7-e0d8-5296-9ac2-1608fb78dd0c/scratchpad/media/'
+M='/mnt/project-files/landingpage-verkaufen/media/'
 def u(f,t): return 'data:%s;base64,'%t+base64.b64encode(open(M+f,'rb').read()).decode()
 local='local' in sys.argv
 s=open('template.html').read()
 s=s.replace('{{HALL}}',u('hall.webp','image/webp'))
 s=s.replace('{{THREE}}','<script src="%s"></script>'%('../vendor/package/build/three.min.js' if local else 'https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js'))
-s=s.replace('{{LINEJS}}',open('line.js').read()).replace('{{A3D}}',open('ablauf3d.js').read()).replace('{{FILM}}',open('anlage3d.js').read())
+s=s.replace('{{A3D}}',open('ablauf3d.js').read()).replace('{{FILM}}',open('anlage3d.js').read())
 if local:
     F='../vendor/fonts/'
     ff=''
