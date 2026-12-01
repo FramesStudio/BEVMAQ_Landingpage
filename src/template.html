@@ -2,6 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Gebrauchte Getränkemaschinen verkaufen, ohne Aufwand für Ihr Team: BEVMAQ bewertet Ihre Maschine, vermarktet sie weltweit und organisiert Demontage und Transport. Unverbindlich anfragen.">
 <meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" href="{{FAVICON}}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Bebas+Neue&display=swap">
@@ -59,7 +60,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hdr.is-scrolled{border-color:var(--line)}
 .hdr .wrap{height:var(--hdr);display:flex;align-items:center;justify-content:space-between;gap:16px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.logo svg{height:30px;width:auto;display:block}
+.logo img{height:46px;width:auto;display:block}
 .logo b{font:400 25px/1 var(--f-display);letter-spacing:.06em}
 .logo b i{font-style:normal;color:var(--orange)}
 .logo small{display:block;font:500 9.5px/1 var(--f-text);letter-spacing:.02em;color:var(--steel);margin-top:2px}
@@ -483,7 +484,7 @@ html.motion .plate{animation:plateIn 1.3s var(--ease) both .7s}
 @media (max-width:620px){
   .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
   :root{--hdr:60px}
-  .logo svg{height:26px}.logo b{font-size:22px}
+  .logo img{height:38px}
   .hdr .tel{font-size:13px}
   .hero{padding-top:20px}
   .lead{margin-top:14px}
@@ -579,7 +580,7 @@ html.motion .rev.is-in .rev-head h2{transition-delay:.12s}html.motion .rev.is-in
 .ft-cols a{color:inherit;text-decoration:none;background:linear-gradient(var(--orange),var(--orange)) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease),color .3s}
 .ft-cols a:hover{color:#fff;background-size:100% 1px}
 .ft-brand .logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:#fff;background:none!important}
-.ft-brand .logo svg{width:40px}
+.ft-brand .logo img{height:58px;width:auto;display:block}
 .ft-brand .logo b{font:400 28px/1 var(--f-display);letter-spacing:.04em;display:block}
 .ft-brand .logo b i{font-style:normal;color:var(--orange)}
 .ft-brand .logo small{display:block;font-size:12px;color:rgba(244,241,236,.55);margin-top:3px}
@@ -647,8 +648,7 @@ p{text-wrap:pretty}
 <header class="hdr" id="hdr">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="BEVMAQ Startseite">
-      <svg viewBox="0 0 44 40" aria-hidden="true"><g fill="#15130F"><path d="M8 2h3v6c0 1 3 3 3 6v24H5V14c0-3 3-5 3-6z"/><path d="M20.5 2h3v6c0 1 3 3 3 6v24h-9V14c0-3 3-5 3-6z"/><path d="M33 2h3v6c0 1 3 3 3 6v24h-9V14c0-3 3-5 3-6z"/></g><rect x="0" y="22" width="44" height="5" fill="#FF8F42"/></svg>
-      <span><b>BEV<i>MAQ</i></b><small>Used Beverage Machines</small></span>
+      <img src="{{LOGO}}" alt="BEVMAQ Used Beverage Machines" width="765" height="194">
     </a>
     <nav aria-label="Hauptnavigation">
       <a class="grate" href="#stimmen" aria-label="Google-Bewertung 4,9 von 5 aus 15 Rezensionen"><svg class="gg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.9-12.3-9.1H4.4v5.7C8 41.1 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.7 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.4C2.9 17.1 2 20.4 2 24s.9 6.9 2.4 9.9l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.4 2 8 6.9 4.4 14.1l7.3 5.7c1.7-5.2 6.6-9.1 12.3-9.1z"/></svg><b>4,9</b><span class="gs" aria-hidden="true">★★★★★</span><small>15 Rezensionen</small></a>
@@ -939,8 +939,7 @@ p{text-wrap:pretty}
     <div class="ft-cols">
       <div class="ft-brand">
         <a class="logo" href="#top" aria-label="BEVMAQ">
-          <svg viewBox="0 0 44 40" aria-hidden="true"><g fill="#fff"><path d="M8 2h3v6c0 1 3 3 3 6v24H5V14c0-3 3-5 3-6z"/><path d="M20.5 2h3v6c0 1 3 3 3 6v24h-9V14c0-3 3-5 3-6z"/><path d="M33 2h3v6c0 1 3 3 3 6v24h-9V14c0-3 3-5 3-6z"/></g><rect x="0" y="22" width="44" height="5" fill="#FF8F42"/></svg>
-          <span><b>BEV<i>MAQ</i></b><small>Used Beverage Machines</small></span>
+          <img src="{{LOGO_LIGHT}}" alt="BEVMAQ Used Beverage Machines" width="765" height="194">
         </a>
         <p>Vermarktung gebrauchter Getränkemaschinen weltweit, von der Einzelmaschine bis zum ganzen Standort. Mit Demontage und Transport.</p>
       </div>

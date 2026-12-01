@@ -1,9 +1,22 @@
 import base64,sys
 M='/mnt/project-files/landingpage-verkaufen/media/'
-def u(f,t): return 'data:%s;base64,'%t+base64.b64encode(open(M+f,'rb').read()).decode()
+import struct
+def png_slim(d):
+    # nur Bilddaten behalten (der Projektordner hängt Metadaten-Chunks an)
+    out=d[:8]; i=8
+    while i<len(d):
+        l=struct.unpack('>I',d[i:i+4])[0]; t=d[i+4:i+8]
+        if t in (b'IHDR',b'PLTE',b'tRNS',b'IDAT',b'IEND'): out+=d[i:i+12+l]
+        i+=12+l
+    return out
+def u(f,t):
+    d=open(M+f,'rb').read()
+    if t=='image/png': d=png_slim(d)
+    return 'data:%s;base64,'%t+base64.b64encode(d).decode()
 local='local' in sys.argv
 s=open('template.html').read()
 s=s.replace('{{HALL}}',u('hall.webp','image/webp'))
+s=s.replace('{{LOGO}}',u('logo.png','image/png')).replace('{{LOGO_LIGHT}}',u('logo_light.png','image/png')).replace('{{FAVICON}}',u('favicon.png','image/png'))
 s=s.replace('{{THREE}}','<script src="%s"></script>'%('../vendor/package/build/three.min.js' if local else 'https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js'))
 s=s.replace('{{A3D}}',open('ablauf3d.js').read()).replace('{{FILM}}',open('anlage3d.js').read())
 if local:
